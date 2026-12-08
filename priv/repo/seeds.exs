@@ -12,6 +12,10 @@
 
 alias FlightLog.Accounts
 alias FlightLog.Airplanes
+alias FlightLog.Airplanes.AircraftCatalog
+
+{:ok, loaded} = Airplanes.load_aircraft_catalog(AircraftCatalog.read!(AircraftCatalog.path()))
+IO.puts("Loaded #{loaded} new aircraft models")
 
 seed_pilot = %{
   email: "pilot@example.com",
@@ -34,7 +38,7 @@ pilot =
 
 seed_airplane = %{
   make: "Piper",
-  model: "Warrior",
+  model: "PA-28-161",
   year: 1978,
   tail_number: "N47881",
   # The app currently stores starting meter hours in this field.

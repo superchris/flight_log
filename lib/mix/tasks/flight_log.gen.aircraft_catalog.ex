@@ -11,7 +11,9 @@ defmodule Mix.Tasks.FlightLog.Gen.AircraftCatalog do
       mix flight_log.gen.aircraft_catalog path/to/ACFTREF.txt path/to/MASTER.txt
 
   An optional third argument overrides the output path. Deploys load the
-  committed file into the database via `FlightLog.Release.migrate/0`.
+  committed file into the database via
+  `FlightLog.Release.load_aircraft_catalog/0`; in development it is loaded by
+  `priv/repo/seeds.exs`.
   """
   use Mix.Task
 

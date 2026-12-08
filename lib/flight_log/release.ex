@@ -5,12 +5,32 @@ defmodule FlightLog.Release do
   """
   @app :flight_log
 
+  alias FlightLog.Airplanes
+  alias FlightLog.Airplanes.AircraftCatalog
+
   def migrate do
     load_app()
 
     for repo <- repos() do
       {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :up, all: true))
     end
+  end
+
+  @doc """
+  Loads the aircraft makes and models shipped in priv into the database.
+  Already-loaded entries are skipped, so this is safe to run on every deploy.
+  """
+  def load_aircraft_catalog do
+    load_app()
+
+    entries = AircraftCatalog.read!(AircraftCatalog.path())
+
+    {:ok, {:ok, count}, _} =
+      Ecto.Migrator.with_repo(FlightLog.Repo, fn _repo ->
+        Airplanes.load_aircraft_catalog(entries)
+      end)
+
+    IO.puts("Loaded #{count} new aircraft models")
   end
 
   def rollback(repo, version) do
