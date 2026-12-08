@@ -196,4 +196,42 @@ defmodule FlightLog.AirplanesTest do
       assert returned_airplane.id in [airplane1.id, airplane2.id]
     end
   end
+
+  describe "aircraft catalog" do
+    test "list_aircraft_makes/0 returns the distinct loaded makes in alphabetical order" do
+      {:ok, _count} =
+        Airplanes.load_aircraft_catalog([
+          %{make: "Piper", model: "PA-28-161"},
+          %{make: "Cessna", model: "172S"},
+          %{make: "Piper", model: "PA-28-181"}
+        ])
+
+      assert Airplanes.list_aircraft_makes() == ["Cessna", "Piper"]
+    end
+
+    test "list_aircraft_models/1 returns only the given make's models in alphabetical order" do
+      {:ok, _count} =
+        Airplanes.load_aircraft_catalog([
+          %{make: "Piper", model: "PA-28-181"},
+          %{make: "Cessna", model: "172S"},
+          %{make: "Piper", model: "PA-28-161"}
+        ])
+
+      assert Airplanes.list_aircraft_models("Piper") == ["PA-28-161", "PA-28-181"]
+    end
+
+    test "load_aircraft_catalog/1 skips entries that are already loaded" do
+      entries = [%{make: "Piper", model: "PA-28-161"}]
+
+      assert {:ok, 1} = Airplanes.load_aircraft_catalog(entries)
+      assert {:ok, 0} = Airplanes.load_aircraft_catalog(entries)
+      assert Airplanes.list_aircraft_models("Piper") == ["PA-28-161"]
+    end
+
+    test "load_aircraft_catalog/1 loads more entries than fit in a single insert" do
+      entries = for n <- 1..20_000, do: %{make: "Cessna", model: "Model #{n}"}
+
+      assert {:ok, 20_000} = Airplanes.load_aircraft_catalog(entries)
+    end
+  end
 end
