@@ -14,29 +14,42 @@ defmodule FlightLog.Airplanes.FaaRegistry do
   )
 
   # The FAA lists some manufacturers under several names (successor
-  # companies, typos). Keys are names after suffix stripping.
+  # companies, abbreviations). Keys are names after suffix stripping; values
+  # are display names.
   @make_aliases %{
-    "BEECH" => "BEECHCRAFT",
-    "HAWKER BEECHCRAFT" => "BEECHCRAFT",
-    "RAYTHEON" => "BEECHCRAFT",
-    "CIRRUS DESIGN" => "CIRRUS",
-    "COMPAGNIE DAHER" => "DAHER",
-    "DASSAULT-BREGUET" => "DASSAULT",
-    "ECLIPSE AEROSPACE" => "ECLIPSE",
-    "EMBRAER EXECUTIVE" => "EMBRAER",
-    "EMBRAER-EMPRESA BRASILEIRA DE" => "EMBRAER",
-    "EXTRA FLUGZEUGBAU" => "EXTRA",
-    "EXTRA FLUGZEUGPRODUKTIONS" => "EXTRA",
-    "EXTRA FLUGZEUGPRODUKTIONS UND" => "EXTRA",
-    "EXTRA FLUGZEUGPRODUKTIONS-UND" => "EXTRA",
-    "GATES LEAR JET" => "LEARJET",
-    "GATES LEARJET" => "LEARJET",
-    "MOONEY INTERNATIONAL" => "MOONEY",
-    "NEW PIPER" => "PIPER",
-    "PIAGGIO AERO" => "PIAGGIO",
-    "PITTS AEROBATICS" => "PITTS",
-    "S O C A T A" => "SOCATA"
+    "BEECH" => "Beechcraft",
+    "HAWKER BEECHCRAFT" => "Beechcraft",
+    "RAYTHEON" => "Beechcraft",
+    "BRITTEN NORMAN" => "Britten-Norman",
+    "PILATUS BRITTEN NORMAN" => "Pilatus Britten-Norman",
+    "CIRRUS DESIGN" => "Cirrus",
+    "COMPAGNIE DAHER" => "Daher",
+    "DASSAULT BREGUET" => "Dassault",
+    "DEHAVILLAND AIRCRAFT OF CANADA" => "de Havilland Canada",
+    "DEHAVILLAND CANADA" => "de Havilland Canada",
+    "ECLIPSE AEROSPACE" => "Eclipse",
+    "EMBRAER EXECUTIVE" => "Embraer",
+    "EMBRAER EMPRESA BRASILEIRA DE" => "Embraer",
+    "EXTRA FLUGZEUGBAU" => "Extra",
+    "EXTRA FLUGZEUGPRODUKTIONS" => "Extra",
+    "EXTRA FLUGZEUGPRODUKTIONS UND" => "Extra",
+    "GAME AEROSPACE" => "Game Composites",
+    "GATES LEAR JET" => "Learjet",
+    "GATES LEARJET" => "Learjet",
+    "GULFSTREAM AM CORP COMM" => "Gulfstream American",
+    "MOONEY INTERNATIONAL" => "Mooney",
+    "NEW PIPER" => "Piper",
+    "PIAGGIO AERO" => "Piaggio",
+    "PILATUS FLUGZEUGWERKE" => "Pilatus",
+    "PITTS AEROBATICS" => "Pitts",
+    "RYAN AERONAUTICAL" => "Ryan",
+    "SHORT BROS" => "Short Brothers",
+    "SHORT BROS & HARLAND" => "Short Brothers",
+    "SIAI MARCHETTI" => "SIAI-Marchetti"
   }
+
+  @acronyms ~w(CASA EADS OMF PZL SIAI SOCATA WSK)
+  @word_casing %{"DEHAVILLAND" => "de Havilland", "MCCLISH" => "McClish"}
 
   @doc """
   Builds catalog entries from the lines of the registry's `ACFTREF.txt`
@@ -83,8 +96,15 @@ defmodule FlightLog.Airplanes.FaaRegistry do
     lines
     |> Stream.map(&split_line/1)
     |> Stream.transform(nil, fn
-      header, nil -> {[], header}
-      fields, header -> {[header |> Enum.zip(fields) |> Map.new()], header}
+      header, nil ->
+        {[], header}
+
+      fields, header when length(fields) == length(header) ->
+        {[header |> Enum.zip(fields) |> Map.new()], header}
+
+      fields, header ->
+        raise ArgumentError,
+              "expected #{length(header)} fields, got #{length(fields)}: #{Enum.join(fields, ",")}"
     end)
   end
 
@@ -102,12 +122,24 @@ defmodule FlightLog.Airplanes.FaaRegistry do
   """
   def normalize_make(name) do
     name
-    |> String.replace([".", ","], " ")
+    |> String.replace("A/C", "AIRCRAFT")
+    |> String.replace([".", ",", "-"], " ")
     |> String.split()
+    |> join_spelled_out_letters()
+    |> Enum.map(&if(&1 == "ACFT", do: "AIRCRAFT", else: &1))
     |> strip_suffixes()
     |> Enum.join(" ")
-    |> then(&Map.get(@make_aliases, &1, &1))
-    |> title_case()
+    |> then(fn name -> Map.get_lazy(@make_aliases, name, fn -> title_case(name) end) end)
+  end
+
+  # ["EMBRAER", "S", "A"] -> ["EMBRAER", "SA"]
+  defp join_spelled_out_letters(words) do
+    words
+    |> Enum.chunk_by(&(String.length(&1) == 1))
+    |> Enum.flat_map(fn
+      [letter, _ | _] = letters when byte_size(letter) == 1 -> [Enum.join(letters)]
+      words -> words
+    end)
   end
 
   defp strip_suffixes(words) do
@@ -121,6 +153,9 @@ defmodule FlightLog.Airplanes.FaaRegistry do
   end
 
   defp title_case(name) do
-    Regex.replace(~r/[A-Z']+/, name, &String.capitalize/1)
+    Regex.replace(~r/[A-Z']+/, name, fn
+      word when word in @acronyms -> word
+      word -> Map.get_lazy(@word_casing, word, fn -> String.capitalize(word) end)
+    end)
   end
 end

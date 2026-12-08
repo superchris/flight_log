@@ -10,12 +10,39 @@ defmodule FlightLog.Airplanes.FaaRegistryTest do
       assert FaaRegistry.normalize_make("AERO COMMANDER") == "Aero Commander"
     end
 
+    test "strips spaced-out legal entity abbreviations and expands ACFT" do
+      assert FaaRegistry.normalize_make("EMBRAER S A") == "Embraer"
+      assert FaaRegistry.normalize_make("PARTENAVIA S P A") == "Partenavia"
+      assert FaaRegistry.normalize_make("REIMS AVIATION S.A.") == "Reims"
+      assert FaaRegistry.normalize_make("FOUND ACFT CANADA") == "Found Aircraft Canada"
+      assert FaaRegistry.normalize_make("GULFSTREAM-SCHWEIZER A/C CORP") == "Gulfstream Schweizer"
+    end
+
+    test "merges hyphenated and spaced spellings of a name" do
+      assert FaaRegistry.normalize_make("BRITTEN-NORMAN") ==
+               FaaRegistry.normalize_make("BRITTEN NORMAN")
+
+      assert FaaRegistry.normalize_make("NORTH AMERICAN-MEDORE") ==
+               FaaRegistry.normalize_make("NORTH AMERICAN MEDORE")
+
+      assert FaaRegistry.normalize_make("EXTRA-FLUGZEUGBAU") == "Extra"
+    end
+
+    test "uses conventional capitalization for names and acronyms" do
+      assert FaaRegistry.normalize_make("DEHAVILLAND") == "de Havilland"
+      assert FaaRegistry.normalize_make("MCCLISH") == "McClish"
+      assert FaaRegistry.normalize_make("C.A.S.A.") == "CASA"
+      assert FaaRegistry.normalize_make("WSK PZL MIELEC") == "WSK PZL Mielec"
+      assert FaaRegistry.normalize_make("BRITTEN NORMAN") == "Britten-Norman"
+    end
+
     test "merges known manufacturer aliases into one make" do
       assert FaaRegistry.normalize_make("NEW PIPER AIRCRAFT INC") == "Piper"
       assert FaaRegistry.normalize_make("BEECH") == "Beechcraft"
       assert FaaRegistry.normalize_make("HAWKER BEECHCRAFT CORP") == "Beechcraft"
       assert FaaRegistry.normalize_make("GATES LEAR JET CORP.") == "Learjet"
-      assert FaaRegistry.normalize_make("S.O.C.A.T.A.") == "Socata"
+      assert FaaRegistry.normalize_make("S.O.C.A.T.A.") == "SOCATA"
+      assert FaaRegistry.normalize_make("DEHAVILLAND ACFT OF CANADA") == "de Havilland Canada"
     end
   end
 
@@ -77,6 +104,17 @@ defmodule FlightLog.Airplanes.FaaRegistryTest do
                %{make: "Cessna", model: "172S"},
                %{make: "Cessna", model: "182T"}
              ]
+    end
+
+    test "raises when a row's field count does not match the header" do
+      reference = [
+        @reference_header,
+        reference_line("0001", "CESSNA", "172S, SKYHAWK", "4", "0", "CLASS 1")
+      ]
+
+      assert_raise ArgumentError, ~r/expected 14 fields, got 15/, fn ->
+        FaaRegistry.build_catalog(reference, [@master_header | master_lines("0001")])
+      end
     end
 
     test "excludes makes with fewer than five registered aircraft, such as individual rebuilders" do

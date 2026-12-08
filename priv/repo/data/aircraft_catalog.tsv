@@ -110,16 +110,16 @@ Aeronca	S7AC
 Aeronca	S7CCM
 Aeronca	S7DC
 Aeronca	YO-58
-Aerostar Acft Corp Of Texas	M20C
-Aerostar Acft Corp Of Texas	M20E
-Aerostar Acft Corp Of Texas	M20F
+Aerostar Aircraft Corp Of Texas	M20C
+Aerostar Aircraft Corp Of Texas	M20E
+Aerostar Aircraft Corp Of Texas	M20F
 Aerotek	PITTS S-1
 Aerotek	PITTS S-1T
 Aerotek	PITTS S-2
 Aerotek	PITTS S-2A
 Aerotek	PITTS S2S
 Aerotek	PITTS SPECIAL S-1S
-Ag-Cat	G-164B
+Ag Cat	G-164B
 Agusta	F.260D
 Air Tractor	AT-250
 Air Tractor	AT-300
@@ -169,7 +169,7 @@ American Eaglecraft	EAGLET 230
 American Eaglecraft	EAGLET 231
 American Eaglecraft	EAGLET A-31-1B
 American Eaglecraft	EAGLET B-31
-American General Acft	AG5B
+American General	AG5B
 Arctic	S-1B2
 Arrow Aircraft & Motors	ARROW SPORT
 Arrow Aircraft & Motors	ARROW SPORT M
@@ -199,8 +199,8 @@ Ayres	S2R-T660
 Beagle	B.121 SERIES 2
 Beagle	B.206 SERIES 1
 Beagle	B.206 SERIES 2
-Beech-Parks	A45
-Beech-Parks	BEECH-PARKS D-45
+Beech Parks	A45
+Beech Parks	BEECH-PARKS D-45
 Beechcraft	100
 Beechcraft	1079
 Beechcraft	17R
@@ -312,6 +312,7 @@ Beechcraft	B19
 Beechcraft	B200
 Beechcraft	B200C
 Beechcraft	B200GT
+Beechcraft	B200T
 Beechcraft	B23
 Beechcraft	B24R
 Beechcraft	B300
@@ -506,17 +507,17 @@ British Aerospace	BAE 125 SERIES 1000A
 British Aerospace	BAE 125 SERIES 800A
 British Aerospace	BAE JETSTREAM 3101
 British Aerospace	BAE JETSTREAM 3201
-Britten Norman	BN 2A MKIII 2
-Britten Norman	BN-2A MK III
-Britten Norman	BN-2B-20
+Britten-Norman	BN 2A MKIII 2
 Britten-Norman	BN-2 ISLANDER
 Britten-Norman	BN-2A
+Britten-Norman	BN-2A MK III
 Britten-Norman	BN-2A-20
 Britten-Norman	BN-2A-21
 Britten-Norman	BN-2A-27
 Britten-Norman	BN-2A-6
 Britten-Norman	BN-2A-8
 Britten-Norman	BN-2A-9
+Britten-Norman	BN-2B-20
 Britten-Norman	BN-2B-21
 Britten-Norman	BN-2B-26
 Britten-Norman	BN2A-26 ISLANDER
@@ -525,10 +526,11 @@ Buhl	LA-1
 Butler	AEROSTAR 600
 Butler	AEROSTAR 601
 Butler	BLACK HAWK
-C A S A	212
-C A S A	BU131
-C A S A	C-212-CD
-C A S A	C-212-DF
+CASA	212
+CASA	300
+CASA	BU131
+CASA	C-212-CD
+CASA	C-212-DF
 Callair	A
 Callair	A-2
 Callair	A-3
@@ -906,10 +908,10 @@ Colonial	C-1
 Colonial	C-2
 Columbia	LC41-550FG
 Columbia	LC42-550FG
-Command-Aire	3C-3
-Command-Aire	3C-3A
-Command-Aire	3C-3B
-Command-Aire	5C-3
+Command Aire	3C-3
+Command Aire	3C-3A
+Command Aire	3C-3B
+Command Aire	5C-3
 Commander	114-B
 Commander	114TC
 Commonwealth	185
@@ -1012,51 +1014,6 @@ Davis	D-1-66
 Davis	D-1-K
 Davis	D-1-W
 Davis	V-3
-Dehavilland	BEAVER DHC-2
-Dehavilland	BEAVER DHC-2 MK.1
-Dehavilland	BEAVER DHC-2 MK.3
-Dehavilland	BEAVER L-20A
-Dehavilland	BEAVER U-6A
-Dehavilland	CHIPMUNK
-Dehavilland	CHIPMUNK 22A
-Dehavilland	DH 114 HERON 2X
-Dehavilland	DH 60-GM
-Dehavilland	DH 82-C
-Dehavilland	DH-104
-Dehavilland	DH104 DOVE 6A
-Dehavilland	DH82A
-Dehavilland	DHC 2 MK III
-Dehavilland	DHC-1
-Dehavilland	DHC-1 CHIPMUNK
-Dehavilland	DHC-1 CHIPMUNK 22
-Dehavilland	DHC-1 SERIES 22
-Dehavilland	DHC-1B-2-S3
-Dehavilland	DHC-1B-2-S5
-Dehavilland	DHC-1C
-Dehavilland	DHC-2
-Dehavilland	DHC-2 MK 1
-Dehavilland	DHC-2 MK-1 (L-20)
-Dehavilland	DHC-2 MK. I(L20A)
-Dehavilland	DHC-2 MK.I
-Dehavilland	DHC-2-L-20
-Dehavilland	DHC-3
-Dehavilland	DHC-6
-Dehavilland	DHC-6 TWIN OTTER
-Dehavilland	DHC-6-100
-Dehavilland	DHC-6-200
-Dehavilland	DHC-6-300
-Dehavilland	GIPSY MOTH DH.60G
-Dehavilland	GYPSY MOTH
-Dehavilland	MARK 34A
-Dehavilland	MOSQUITO
-Dehavilland	PUSS MOTH 80A
-Dehavilland	TIGER MOTH DH 82A
-Dehavilland Acft Of Canada	DHC 6-300
-Dehavilland Acft Of Canada	DHC-2 MK 1
-Dehavilland Acft Of Canada	DHC-2 MK I
-Dehavilland Canada	DH98 MOSQUITO FBMK26
-Dehavilland Canada	DHC-3
-Dehavilland-Kenmore	DHC-2
 Diamond	DA 40
 Diamond	DA 40 NG
 Diamond	DA 40-180 DIAMOND ST
@@ -1092,13 +1049,13 @@ Downer	BELLANCA 14-19-3
 Downer	BELLANCA 14-19-3A
 Downer	RC-3
 Downer	REPUBLIC RC-3
-Eads Pzl Warszawa-Okecie	PZL-104M WILGA 2000
-Eads Pzl Warszawa-Okecie	PZL-104MA WILGA 2000
-Eads Socata	TBM 700
-Eads Socata	TBM700N
+EADS PZL Warszawa Okecie	PZL-104M WILGA 2000
+EADS PZL Warszawa Okecie	PZL-104MA WILGA 2000
+EADS SOCATA	TBM 700
+EADS SOCATA	TBM700N
 Eagle	EAGLE 150B
 Eagle	EAGLE DW-1
-Eagle Aircraft Co -Bellanca	EAGLE DW-1
+Eagle Aircraft Co Bellanca	EAGLE DW-1
 Eaglerock	A-1
 Eaglerock	A-12
 Eaglerock	A-3
@@ -1117,7 +1074,6 @@ Embraer	EMB-505
 Embraer	EMB-550
 Embraer	ERJ 190-100 ECJ
 Embraer	ERJ 190-100 IGW
-Embraer S A	EMB-505
 Emigh	TROJAN A-2
 Engineering & Research	415-C
 Engineering & Research	415-CD
@@ -1140,9 +1096,10 @@ Ercoupe	415-E
 Ercoupe	415-G
 Ercoupe	E
 Ercoupe	G
-Estumkeda Ltd Dba Micco Acft	MAC-145A
-Estumkeda Ltd Dba Micco Acft	MAC-145B
+Estumkeda Ltd Dba Micco	MAC-145A
+Estumkeda Ltd Dba Micco	MAC-145B
 Extra	260
+Extra	300/S
 Extra	EA 300/L
 Extra	EA 300/LC
 Extra	EA 300/S
@@ -1153,7 +1110,6 @@ Extra	EA300/L (EXTRA)
 Extra	EX 300/L
 Extra	EXTRA 300/SR
 Extra	EXTRA NG
-Extra-Flugzeugbau	300/S
 Fairchild	22 C7A
 Fairchild	22 C7AM
 Fairchild	22 C7B
@@ -1236,8 +1192,8 @@ Forney	E
 Forney	F-1
 Forney	F-1A
 Forney	G
-Found Acft Canada	FBA-2C1
-Found Acft Canada	FBA-2C2
+Found Aircraft Canada	FBA-2C1
+Found Aircraft Canada	FBA-2C2
 Found Aircraft Canada	FBA-2C3
 Found Aircraft Canada	FBA-2C4
 Franklin	90
@@ -1246,7 +1202,6 @@ Funk	B
 Funk	B75L
 Funk	B85C
 Funk	C
-Game Aerospace	GB1 GAMEBIRD
 Game Composites	GB1 GAMEBIRD
 Gippsaero Pty	GA8
 Gippsaero Pty	GA8 TC-320
@@ -1284,9 +1239,9 @@ Grumman	S2F-1 (TS-2A)
 Grumman	SCAN TYPE 30
 Grumman	TBM-3
 Grumman	TBM-3E
-Grumman Acft Eng Cor-Schweizer	G-164A
-Grumman Acft Eng Cor-Schweizer	G-164B
-Grumman Acft Eng Cor-Schweizer	G-164C
+Grumman Aircraft Eng Cor Schweizer	G-164A
+Grumman Aircraft Eng Cor Schweizer	G-164B
+Grumman Aircraft Eng Cor Schweizer	G-164C
 Grumman American	AA-1A
 Grumman American	AA-1B
 Grumman American	AA-1C
@@ -1307,15 +1262,15 @@ Gulfstream Aerospace	GULFSTREAM 200
 Gulfstream Aerospace	GV-SP
 Gulfstream Aerospace	GV-SP (G500)
 Gulfstream Aerospace	GV-SP (G550)
-Gulfstream Am Corp Comm	690C
-Gulfstream Am Corp Comm	690D
-Gulfstream Am Corp Comm	695
-Gulfstream Am Corp Comm	695A
+Gulfstream American	690C
+Gulfstream American	690D
+Gulfstream American	695
+Gulfstream American	695A
 Gulfstream American	AA-5A
 Gulfstream American	AA-5B
 Gulfstream American	GA-7
-Gulfstream-Schweizer A/C	GULFSTREAM AM G-164B
-Gulfstream-Schweizer A/C	GULFSTREAM AM G-164D
+Gulfstream Schweizer	GULFSTREAM AM G-164B
+Gulfstream Schweizer	GULFSTREAM AM G-164D
 Harlow	PJC-2
 Helio	H-250
 Helio	H-295
@@ -1473,10 +1428,10 @@ Maule	MX-7-235
 Maule	MXT-7-160
 Maule	MXT-7-180
 Maule	MXT-7-180A
-Mcclish	FUNK B
-Mcclish	FUNK B75L
-Mcclish	FUNK B85C
-Messerschmitt-Bolkow-Blohm	BO 209 MONSUN
+McClish	FUNK B
+McClish	FUNK B75L
+McClish	FUNK B85C
+Messerschmitt Bolkow Blohm	BO 209 MONSUN
 Meyers	200A
 Meyers	200B
 Meyers	200C
@@ -1533,9 +1488,11 @@ Mooney	M20TN
 Mooney	M20U
 Mooney	M20V
 Mooney	M22
-Morane-Saulnier	MS760
-Morane-Saulnier	MS760B
-Morane-Saulnier	MS880B
+Morane Saulnier	MS760
+Morane Saulnier	MS760B
+Morane Saulnier	MS880B
+Morane Saulnier	MS893A
+Morane Saulnier	MS893E
 Moravan	Z143L
 Moravan	Z242L
 Moravan	ZLIN 381
@@ -1597,9 +1554,9 @@ North American	T-28A
 North American	T-6D SNJ5
 North American	T-6G
 North American	XP-82
+North American Medore	SNJ-4
+North American Medore	SNJ-5
 North American Medore	T-6G
-North American-Medore	SNJ-4
-North American-Medore	SNJ-5
 North American/Aero Classics	P-51D
 North American/Victoria Mnt Lt	AT-6A
 Northrop	F 5F
@@ -1607,23 +1564,24 @@ Northwestern	PORTERFIELD 35
 Northwestern	PORTERFIELD 35-70
 Northwestern	PORTERFIELD CP-65
 Northwestern	PORTERFIELD LP-65
-Omf	OMF-100-160
+OMF	OMF-100-160
 Pacific Aerospace	750XL
 Pacific Aerospace	FBA-2C3
 Pacific Aerospace	PAC 750XL
+Partenavia	P 68 C/TC
+Partenavia	P 68 OBSERVER
 Partenavia	P.68 OBSERVER 2
 Partenavia	P.68C
+Partenavia	P68
 Partenavia	P68-TC OBSERVER
-Partenavia S P A	P 68 C/TC
-Partenavia S P A	P 68 OBSERVER
-Partenavia S P A	P68
-Partenavia S P A	P68B
+Partenavia	P68B
 Perth Amboy	BIRD A
 Perth Amboy	BIRD BK
 Perth Amboy	BIRD CK
 Piaggio	P.136-L1
 Piaggio	P.136-L2
 Piaggio	P180
+Piaggio	P180 AVANTI
 Pilatus	PC-12
 Pilatus	PC-12/45
 Pilatus	PC-12/47
@@ -1643,9 +1601,6 @@ Pilatus Britten-Norman	BN-2B-27
 Pilatus Britten-Norman	BN-2T
 Pilatus Britten-Norman	BN2B-20
 Pilatus Britten-Norman	BN2T ISLANDER
-Pilatus Flugzeugwerke	PC-12
-Pilatus Flugzeugwerke	PC-12/45
-Pilatus Flugzeugwerke	PC-12/47
 Piper	AE-1
 Piper	AEROSTAR 600
 Piper	AEROSTAR 600A
@@ -1874,30 +1829,29 @@ Reims	CESSNA F152
 Reims	CESSNA F172E
 Reims	CESSNA F172F
 Reims	CESSNA F172G
+Reims	CESSNA F172H
 Reims	CESSNA F172K
 Reims	CESSNA F172M
+Reims	CESSNA F172P
 Reims	CESSNA F177RG
+Reims	CESSNA F182Q
 Reims	CESSNA F337G
 Reims	CESSNA F337H
 Reims	CESSNA FA150L
 Reims	CESSNA FR172E
 Reims	CESSNA FR172H
 Reims	CESSNA FR172J
+Reims	CESSNA FR172K
 Reims	CESSNA FR182
 Reims	CESSNA FT337E
 Reims	CESSNA FT337GP
+Reims	F150M
 Reims	F152
 Reims	F172K
+Reims	F177RG
 Reims	F337G
 Reims	F406
 Reims	FT337GP
-Reims Aviation S A	CESSNA F172H
-Reims Aviation S A	CESSNA F172P
-Reims Aviation S A	CESSNA F182Q
-Reims Aviation S A	CESSNA FR172K
-Reims Aviation S A	F150M
-Reims Aviation S A	F177RG
-Reims Aviation S A	F406
 Republic	RC-3
 Rockwell International	112
 Rockwell International	112A
@@ -1915,7 +1869,7 @@ Rockwell International	700
 Rockwell International	S-2R
 Rose	PARAKEET A4-C
 Rose	PARRAKEET A-1
-Rose-Rhinehart	A4-C
+Rose Rhinehart	A4-C
 Ryan	B-5
 Ryan	B1
 Ryan	M-2
@@ -1926,11 +1880,37 @@ Ryan	NAVION D
 Ryan	NAVION E
 Ryan	NAVION G
 Ryan	NAVION L-17B
-Ryan Aeronautical	PT-22
-Ryan Aeronautical	SCW-145
-Ryan Aeronautical	ST-A
-Ryan Aeronautical	ST-A SPECIAL
-Ryan Aeronautical	ST3KR
+Ryan	PT-22
+Ryan	SCW-145
+Ryan	ST-A
+Ryan	ST-A SPECIAL
+Ryan	ST3KR
+SIAI-Marchetti	205-20/R
+SIAI-Marchetti	F.260
+SIAI-Marchetti	F.260B
+SIAI-Marchetti	F.260C
+SIAI-Marchetti	F.260W
+SIAI-Marchetti	F260D
+SIAI-Marchetti	S 208
+SIAI-Marchetti	S.205/22R
+SIAI-Marchetti	SF.260TP
+SOCATA	MS RALLYE 235C
+SOCATA	MS880B
+SOCATA	MS893E
+SOCATA	MS894A
+SOCATA	RALLYE 150 ST
+SOCATA	RALLYE 235E
+SOCATA	TAMPICO TB 9C
+SOCATA	TB 10
+SOCATA	TB 9 TAMPICO
+SOCATA	TB-20 TRINIDAD
+SOCATA	TB20
+SOCATA	TB200
+SOCATA	TB21
+SOCATA	TBM 700
+SOCATA	TBM 700B
+SOCATA	TBM-700 C2
+SOCATA	TBM-700N
 Schweizer	2-31
 Schweizer	G-164B
 Schweizer	G-164B-20T
@@ -1938,27 +1918,19 @@ Schweizer	G-164C
 Schweizer	G-164D
 Schweizer	G164A
 Schweizer	G164B-34T
+Schweizer	SCHWEIZER SGM 2-37
 Schweizer	SGM2-37
-Short Bros	SC-7-3A
-Short Bros	SD-360-300
-Short Bros	SD3-60
-Short Bros	SH-33
-Short Bros	SHORTS SD3-60
-Short Bros & Harland	SC-7
-Short Bros & Harland	SC-7 SER 3 VAR 200
-Short Bros & Harland	SC-7 SKYVAN
-Short Bros & Harland	SC7 SERIES 2
-Short Bros & Harland	SC7 SERIES 3
-Short Bros & Harland	SD-3-60-200
-Siai Marchetti	F.260C
-Siai-Marchetti	205-20/R
-Siai-Marchetti	F.260
-Siai-Marchetti	F.260B
-Siai-Marchetti	F.260W
-Siai-Marchetti	F260D
-Siai-Marchetti	S 208
-Siai-Marchetti	S.205/22R
-Siai-Marchetti	SF.260TP
+Short Brothers	SC-7
+Short Brothers	SC-7 SER 3 VAR 200
+Short Brothers	SC-7 SKYVAN
+Short Brothers	SC-7-3A
+Short Brothers	SC7 SERIES 2
+Short Brothers	SC7 SERIES 3
+Short Brothers	SD-3-60-200
+Short Brothers	SD-360-300
+Short Brothers	SD3-60
+Short Brothers	SH-33
+Short Brothers	SHORTS SD3-60
 Silvaire	8F
 Silvaire	LUSCOMBE 8
 Silvaire	LUSCOMBE 8A
@@ -1980,23 +1952,6 @@ Snow	600 S-2D
 Snow	600-S2C
 Snow	S2A
 Snow	S2C
-Socata	MS RALLYE 235C
-Socata	MS880B
-Socata	MS893E
-Socata	MS894A
-Socata	RALLYE 150 ST
-Socata	RALLYE 235E
-Socata	TAMPICO TB 9C
-Socata	TB 10
-Socata	TB 9 TAMPICO
-Socata	TB-20 TRINIDAD
-Socata	TB20
-Socata	TB200
-Socata	TB21
-Socata	TBM 700
-Socata	TBM 700B
-Socata	TBM-700 C2
-Socata	TBM-700N
 Spartan	7W
 Spartan	C2-60
 Spartan	C3-120
@@ -2215,7 +2170,12 @@ Vulcanair	P68C
 Vulcanair	P68OB2
 Vulcanair	P68R
 Vulcanair	VULCANAIR V1.0
-Vulcanair S P A	VULCANAIR V1.0
+WSK PZL Mielec	M-18 DROMADER
+WSK PZL Mielec	M-18A
+WSK PZL Mielec	M-20-03 "MEWA"
+WSK PZL Mielec	PZL M18B
+WSK PZL Mielec	PZL-M18A
+WSK PZL Warzawa Okecie	PZL-104 WILGA 80
 Waco	10
 Waco	9
 Waco	AGC-8
@@ -2305,12 +2265,52 @@ Weatherly	620TP
 White	NEW STANDARD D-25
 White	NEW STANDARD D-25A
 Wing	D-1
-Wsk Pzl Mielec	M-18 DROMADER
-Wsk Pzl Mielec	M-18A
-Wsk Pzl Mielec	PZL M18B
-Wsk Pzl Mielec	PZL-M18A
-Wsk-Pzl Warzawa-Okecie	PZL-104 WILGA 80
 Xtremeair	XA42
 Yakovlev	YAK-55
 Yakovlev	YAK-9
 Zenair	CH 2000
+de Havilland	BEAVER DHC-2
+de Havilland	BEAVER DHC-2 MK.1
+de Havilland	BEAVER DHC-2 MK.3
+de Havilland	BEAVER L-20A
+de Havilland	BEAVER U-6A
+de Havilland	CHIPMUNK
+de Havilland	CHIPMUNK 22A
+de Havilland	DH 114 HERON 2X
+de Havilland	DH 60-GM
+de Havilland	DH 82-C
+de Havilland	DH-104
+de Havilland	DH104 DOVE 6A
+de Havilland	DH82A
+de Havilland	DHC 2 MK III
+de Havilland	DHC-1
+de Havilland	DHC-1 CHIPMUNK
+de Havilland	DHC-1 CHIPMUNK 22
+de Havilland	DHC-1 SERIES 22
+de Havilland	DHC-1B-2-S3
+de Havilland	DHC-1B-2-S5
+de Havilland	DHC-1C
+de Havilland	DHC-2
+de Havilland	DHC-2 MK 1
+de Havilland	DHC-2 MK-1 (L-20)
+de Havilland	DHC-2 MK. I(L20A)
+de Havilland	DHC-2 MK.I
+de Havilland	DHC-2-L-20
+de Havilland	DHC-3
+de Havilland	DHC-6
+de Havilland	DHC-6 TWIN OTTER
+de Havilland	DHC-6-100
+de Havilland	DHC-6-200
+de Havilland	DHC-6-300
+de Havilland	GIPSY MOTH DH.60G
+de Havilland	GYPSY MOTH
+de Havilland	MARK 34A
+de Havilland	MOSQUITO
+de Havilland	PUSS MOTH 80A
+de Havilland	TIGER MOTH DH 82A
+de Havilland Canada	DH98 MOSQUITO FBMK26
+de Havilland Canada	DHC 6-300
+de Havilland Canada	DHC-2 MK 1
+de Havilland Canada	DHC-2 MK I
+de Havilland Canada	DHC-3
+de Havilland Kenmore	DHC-2

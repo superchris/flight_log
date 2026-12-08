@@ -24,6 +24,8 @@ defmodule FlightLog.Airplanes.AircraftCatalog do
     |> File.stream!()
     |> Stream.drop(1)
     |> Stream.map(&String.trim_trailing(&1, "\n"))
+    |> Stream.map(&String.trim_trailing(&1, "\r"))
+    |> Stream.reject(&(&1 == ""))
     |> Enum.map(fn line ->
       [make, model] = String.split(line, "\t")
       %{make: make, model: model}
