@@ -236,8 +236,8 @@ defmodule FlightLog.Airplanes do
   """
   def list_aircraft_makes do
     AircraftModel
-    |> distinct(true)
-    |> order_by(:make)
+    |> group_by(:make)
+    |> order_by([m], fragment("lower(?)", m.make))
     |> select([m], m.make)
     |> Repo.all()
   end
@@ -260,7 +260,8 @@ defmodule FlightLog.Airplanes do
   end
 
   @doc """
-  Loads make/model entries into the aircraft catalog.
+  Makes the aircraft catalog match the given make/model entries, inserting
+  new ones and deleting those no longer listed.
 
   Returns `{:ok, inserted_count}`.
 
@@ -272,8 +273,23 @@ defmodule FlightLog.Airplanes do
   """
   def load_aircraft_catalog(entries) do
     now = DateTime.utc_now(:second)
+    makes = Enum.map(entries, & &1.make)
+    models = Enum.map(entries, & &1.model)
 
     Repo.transaction(fn ->
+      AircraftModel
+      |> where(
+        [m],
+        fragment(
+          "(?, ?) NOT IN (SELECT * FROM unnest(?::text[], ?::text[]))",
+          m.make,
+          m.model,
+          ^makes,
+          ^models
+        )
+      )
+      |> Repo.delete_all()
+
       entries
       |> Stream.map(fn %{make: make, model: model} ->
         %{make: make, model: model, inserted_at: now, updated_at: now}

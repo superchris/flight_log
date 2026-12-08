@@ -18,7 +18,8 @@ defmodule FlightLog.Release do
 
   @doc """
   Loads the aircraft makes and models shipped in priv into the database.
-  Already-loaded entries are skipped, so this is safe to run on every deploy.
+  Entries no longer in the file are removed, and the load is safe to run on
+  every deploy.
   """
   def load_aircraft_catalog do
     load_app()

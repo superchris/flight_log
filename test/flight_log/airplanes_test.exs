@@ -228,6 +228,22 @@ defmodule FlightLog.AirplanesTest do
       assert Airplanes.list_aircraft_models("Piper") == ["PA-28-161"]
     end
 
+    test "load_aircraft_catalog/1 removes entries that are no longer in the catalog" do
+      {:ok, _count} =
+        Airplanes.load_aircraft_catalog([
+          %{make: "Dehavilland", model: "DHC-2"},
+          %{make: "Piper", model: "PA-28-161"}
+        ])
+
+      {:ok, _count} =
+        Airplanes.load_aircraft_catalog([
+          %{make: "de Havilland", model: "DHC-2"},
+          %{make: "Piper", model: "PA-28-161"}
+        ])
+
+      assert Airplanes.list_aircraft_makes() == ["de Havilland", "Piper"]
+    end
+
     test "load_aircraft_catalog/1 loads more entries than fit in a single insert" do
       entries = for n <- 1..20_000, do: %{make: "Cessna", model: "Model #{n}"}
 
