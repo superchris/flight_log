@@ -5,8 +5,8 @@ defmodule FlightLogWeb.AirplaneLiveTest do
   import FlightLog.AirplanesFixtures
   import FlightLog.AccountsFixtures
 
-  @create_attrs %{year: 42, make: "some make", tail_number: "some tail_number", initial_hobbs_reading: "120.5", model: "some model"}
-  @update_attrs %{year: 43, make: "some updated make", tail_number: "some updated tail_number", initial_hobbs_reading: "456.7", model: "some updated model"}
+  @create_attrs %{year: 42, make: "Piper", tail_number: "some tail_number", initial_hobbs_reading: "120.5", model: "PA-28-161"}
+  @update_attrs %{year: 43, make: "Cessna", tail_number: "some updated tail_number", initial_hobbs_reading: "456.7", model: "182T"}
   @invalid_attrs %{year: nil, make: nil, tail_number: nil, initial_hobbs_reading: nil, model: nil}
 
   defp create_airplane_for_pilot(%{pilot: pilot}) do
@@ -14,8 +14,14 @@ defmodule FlightLogWeb.AirplaneLiveTest do
     %{airplane: airplane}
   end
 
+  defp load_aircraft_catalog(_context), do: aircraft_catalog_fixture()
+
+  defp select_make(live, make) do
+    live |> form("#airplane-form", airplane: %{make: make}) |> render_change()
+  end
+
   describe "Index" do
-    setup [:register_and_log_in_pilot, :create_airplane_for_pilot]
+    setup [:register_and_log_in_pilot, :create_airplane_for_pilot, :load_aircraft_catalog]
 
     test "lists all airplanes for logged-in pilot", %{conn: conn, airplane: airplane} do
       {:ok, _index_live, html} = live(conn, ~p"/airplanes")
@@ -45,6 +51,8 @@ defmodule FlightLogWeb.AirplaneLiveTest do
              |> form("#airplane-form", airplane: @invalid_attrs)
              |> render_change() =~ "can&#39;t be blank"
 
+      select_make(index_live, "Piper")
+
       assert index_live
              |> form("#airplane-form", airplane: @create_attrs)
              |> render_submit()
@@ -53,7 +61,7 @@ defmodule FlightLogWeb.AirplaneLiveTest do
 
       html = render(index_live)
       assert html =~ "Airplane created successfully"
-      assert html =~ "some make"
+      assert html =~ "Piper PA-28-161"
     end
 
     test "associates airplane with logged-in pilot when creating", %{conn: conn, pilot: pilot} do
@@ -67,6 +75,8 @@ defmodule FlightLogWeb.AirplaneLiveTest do
       unique_tail_number = "N#{System.unique_integer([:positive])}"
       create_attrs_with_unique_tail = Map.put(@create_attrs, :tail_number, unique_tail_number)
 
+      select_make(index_live, "Piper")
+
       assert index_live
              |> form("#airplane-form", airplane: create_attrs_with_unique_tail)
              |> render_submit()
@@ -75,7 +85,7 @@ defmodule FlightLogWeb.AirplaneLiveTest do
 
       html = render(index_live)
       assert html =~ "Airplane created successfully"
-      assert html =~ "some make"
+      assert html =~ "Piper PA-28-161"
 
       # Verify the airplane was associated with the logged-in pilot
       {:ok, airplane} = FlightLog.Airplanes.get_airplane_by_tail_number(unique_tail_number)
@@ -95,6 +105,8 @@ defmodule FlightLogWeb.AirplaneLiveTest do
              |> form("#airplane-form", airplane: @invalid_attrs)
              |> render_change() =~ "can&#39;t be blank"
 
+      select_make(index_live, "Cessna")
+
       assert index_live
              |> form("#airplane-form", airplane: @update_attrs)
              |> render_submit()
@@ -103,7 +115,7 @@ defmodule FlightLogWeb.AirplaneLiveTest do
 
       html = render(index_live)
       assert html =~ "Airplane updated successfully"
-      assert html =~ "some updated make"
+      assert html =~ "Cessna"
     end
 
     test "deletes airplane in listing", %{conn: conn, airplane: airplane} do
@@ -126,7 +138,7 @@ defmodule FlightLogWeb.AirplaneLiveTest do
   end
 
   describe "Show" do
-    setup [:register_and_log_in_pilot, :create_airplane_for_pilot]
+    setup [:register_and_log_in_pilot, :create_airplane_for_pilot, :load_aircraft_catalog]
 
     test "displays airplane", %{conn: conn, airplane: airplane} do
       {:ok, _show_live, html} = live(conn, ~p"/airplanes/#{airplane}")
@@ -147,6 +159,8 @@ defmodule FlightLogWeb.AirplaneLiveTest do
              |> form("#airplane-form", airplane: @invalid_attrs)
              |> render_change() =~ "can&#39;t be blank"
 
+      select_make(show_live, "Cessna")
+
       assert show_live
              |> form("#airplane-form", airplane: @update_attrs)
              |> render_submit()
@@ -155,7 +169,7 @@ defmodule FlightLogWeb.AirplaneLiveTest do
 
       html = render(show_live)
       assert html =~ "Airplane updated successfully"
-      assert html =~ "some updated make"
+      assert html =~ "Cessna"
     end
 
     test "displays costs section", %{conn: conn, airplane: airplane} do
@@ -264,6 +278,159 @@ defmodule FlightLogWeb.AirplaneLiveTest do
         live(conn, ~p"/airplanes/#{other_airplane}")
 
       assert flash["error"] == "You are not authorized to view this airplane"
+    end
+  end
+
+  describe "make and model selection" do
+    setup [:register_and_log_in_pilot, :load_aircraft_catalog]
+
+    @make_select "#airplane-form select[name='airplane[make]']"
+    @model_select "#airplane-form select[name='airplane[model]']"
+
+    test "offers catalog makes in a dropdown", %{conn: conn} do
+      {:ok, live, _html} = live(conn, ~p"/airplanes/new")
+
+      assert has_element?(live, "#{@make_select} option[value='Cessna']")
+      assert has_element?(live, "#{@make_select} option[value='Piper']")
+    end
+
+    test "offers the selected make's models in a dropdown", %{conn: conn} do
+      {:ok, live, _html} = live(conn, ~p"/airplanes/new")
+
+      select_make(live, "Piper")
+
+      assert has_element?(live, "#{@model_select} option[value='PA-28-161']")
+      assert has_element?(live, "#{@model_select} option[value='PA-28-181']")
+      refute has_element?(live, "#{@model_select} option[value='172S']")
+    end
+
+    test "saves a make and model typed in when the make is not listed", %{conn: conn} do
+      {:ok, live, _html} = live(conn, ~p"/airplanes/new")
+
+      select_make(live, "__other__")
+
+      live
+      |> form("#airplane-form",
+        airplane: %{
+          make: "__other__",
+          make_other: "Ercoupe",
+          model: "415-C",
+          tail_number: "N2945H",
+          initial_hobbs_reading: "100",
+          year: 1946
+        }
+      )
+      |> render_submit()
+
+      assert {:ok, airplane} = FlightLog.Airplanes.get_airplane_by_tail_number("N2945H")
+      assert {airplane.make, airplane.model} == {"Ercoupe", "415-C"}
+    end
+
+    test "asks for the model as text when the make is not listed", %{conn: conn} do
+      {:ok, live, _html} = live(conn, ~p"/airplanes/new")
+
+      select_make(live, "__other__")
+
+      assert has_element?(live, "#airplane-form input[type='text'][name='airplane[model]']")
+      refute has_element?(live, @model_select)
+      refute has_element?(live, "#airplane-form [name='airplane[model_other]']")
+    end
+
+    test "choosing other does not flag the empty text field until it is used", %{conn: conn} do
+      {:ok, live, _html} = live(conn, ~p"/airplanes/new")
+
+      select_make(live, "Piper")
+
+      live
+      |> form("#airplane-form", airplane: %{make: "Piper", model: "__other__"})
+      |> render_change()
+
+      refute has_element?(live, "#airplane_model ~ p", "can't be blank")
+      refute has_element?(live, "#airplane_model_other ~ p", "can't be blank")
+
+      live
+      |> form("#airplane-form", airplane: %{model: "__other__", model_other: ""})
+      |> render_submit()
+
+      assert has_element?(live, "#airplane_model_other ~ p", "can't be blank")
+      refute has_element?(live, "#airplane_model ~ p", "can't be blank")
+    end
+
+    test "saves a model typed in when the make is listed but the model is not", %{conn: conn} do
+      {:ok, live, _html} = live(conn, ~p"/airplanes/new")
+
+      select_make(live, "Piper")
+
+      live
+      |> form("#airplane-form", airplane: %{make: "Piper", model: "__other__"})
+      |> render_change()
+
+      live
+      |> form("#airplane-form",
+        airplane: %{
+          make: "Piper",
+          model: "__other__",
+          model_other: "PA-28-236",
+          tail_number: "N8236D",
+          initial_hobbs_reading: "100",
+          year: 1980
+        }
+      )
+      |> render_submit()
+
+      assert {:ok, airplane} = FlightLog.Airplanes.get_airplane_by_tail_number("N8236D")
+      assert {airplane.make, airplane.model} == {"Piper", "PA-28-236"}
+    end
+
+    test "does not save a listed make with another make's model", %{conn: conn} do
+      {:ok, live, _html} = live(conn, ~p"/airplanes/new")
+
+      html =
+        live
+        |> element("#airplane-form")
+        |> render_submit(%{
+          airplane: %{
+            make: "Cessna",
+            model: "PA-28-161",
+            tail_number: "N12345",
+            initial_hobbs_reading: "100",
+            year: 1980
+          }
+        })
+
+      assert html =~ "can&#39;t be blank"
+      assert {:error, :not_found} = FlightLog.Airplanes.get_airplane_by_tail_number("N12345")
+    end
+
+    test "editing shows an unlisted make as other", %{conn: conn, pilot: pilot} do
+      airplane = airplane_fixture(%{pilot: pilot, make: "Ercoupe", model: "415-C"})
+
+      {:ok, live, _html} = live(conn, ~p"/airplanes/#{airplane}/edit")
+
+      assert has_element?(live, "#{@make_select} option[value='__other__'][selected]")
+      assert has_element?(live, "input[name='airplane[make_other]'][value='Ercoupe']")
+      assert has_element?(live, "input[name='airplane[model]'][value='415-C']")
+    end
+
+    test "editing shows an unlisted model as other", %{conn: conn, pilot: pilot} do
+      airplane = airplane_fixture(%{pilot: pilot, make: "Piper", model: "Warrior"})
+
+      {:ok, live, _html} = live(conn, ~p"/airplanes/#{airplane}/edit")
+
+      assert has_element?(live, "#{@make_select} option[value='Piper'][selected]")
+      assert has_element?(live, "#{@model_select} option[value='__other__'][selected]")
+      assert has_element?(live, "input[name='airplane[model_other]'][value='Warrior']")
+    end
+
+    test "editing selects a listed make and model", %{conn: conn, pilot: pilot} do
+      airplane = airplane_fixture(%{pilot: pilot, make: "Piper", model: "PA-28-181"})
+
+      {:ok, live, _html} = live(conn, ~p"/airplanes/#{airplane}/edit")
+
+      assert has_element?(live, "#{@make_select} option[value='Piper'][selected]")
+      assert has_element?(live, "#{@model_select} option[value='PA-28-181'][selected]")
+      refute has_element?(live, "[name='airplane[make_other]']")
+      refute has_element?(live, "[name='airplane[model_other]']")
     end
   end
 end

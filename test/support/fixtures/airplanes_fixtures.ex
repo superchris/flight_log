@@ -7,6 +7,21 @@ defmodule FlightLog.AirplanesFixtures do
   import FlightLog.AccountsFixtures
 
   @doc """
+  Load a small aircraft make/model catalog.
+  """
+  def aircraft_catalog_fixture do
+    {:ok, _count} =
+      FlightLog.Airplanes.load_aircraft_catalog([
+        %{make: "Cessna", model: "172S"},
+        %{make: "Cessna", model: "182T"},
+        %{make: "Piper", model: "PA-28-161"},
+        %{make: "Piper", model: "PA-28-181"}
+      ])
+
+    :ok
+  end
+
+  @doc """
   Generate a airplane.
   """
   def airplane_fixture(attrs \\ %{}) do

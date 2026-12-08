@@ -6,6 +6,7 @@ defmodule FlightLog.Airplanes do
   import Ecto.Query, warn: false
   alias FlightLog.Repo
 
+  alias FlightLog.Airplanes.AircraftModel
   alias FlightLog.Airplanes.Airplane
 
   @doc """
@@ -222,5 +223,87 @@ defmodule FlightLog.Airplanes do
       nil -> {:error, :not_found}
       false -> {:error, :not_authorized}
     end
+  end
+
+  @doc """
+  Returns the distinct makes in the aircraft catalog, alphabetically.
+
+  ## Examples
+
+      iex> list_aircraft_makes()
+      ["Cessna", "Piper", ...]
+
+  """
+  def list_aircraft_makes do
+    AircraftModel
+    |> group_by(:make)
+    |> order_by([m], fragment("lower(?)", m.make))
+    |> select([m], m.make)
+    |> Repo.all()
+  end
+
+  @doc """
+  Returns the catalog models for the given make, alphabetically.
+
+  ## Examples
+
+      iex> list_aircraft_models("Piper")
+      ["PA-28-161", "PA-28-181", ...]
+
+  """
+  def list_aircraft_models(make) do
+    AircraftModel
+    |> where(make: ^make)
+    |> order_by(:model)
+    |> select([m], m.model)
+    |> Repo.all()
+  end
+
+  @doc """
+  Makes the aircraft catalog match the given make/model entries, inserting
+  new ones and deleting those no longer listed.
+
+  Returns `{:ok, inserted_count}`.
+
+  ## Examples
+
+      iex> load_aircraft_catalog([%{make: "Piper", model: "PA-28-161"}])
+      {:ok, 1}
+
+  """
+  def load_aircraft_catalog(entries) do
+    now = DateTime.utc_now(:second)
+    makes = Enum.map(entries, & &1.make)
+    models = Enum.map(entries, & &1.model)
+
+    Repo.transaction(fn ->
+      AircraftModel
+      |> where(
+        [m],
+        fragment(
+          "(?, ?) NOT IN (SELECT * FROM unnest(?::text[], ?::text[]))",
+          m.make,
+          m.model,
+          ^makes,
+          ^models
+        )
+      )
+      |> Repo.delete_all()
+
+      entries
+      |> Stream.map(fn %{make: make, model: model} ->
+        %{make: make, model: model, inserted_at: now, updated_at: now}
+      end)
+      |> Stream.chunk_every(1_000)
+      |> Enum.reduce(0, fn rows, inserted ->
+        {count, _} =
+          Repo.insert_all(AircraftModel, rows,
+            on_conflict: :nothing,
+            conflict_target: [:make, :model]
+          )
+
+        inserted + count
+      end)
+    end)
   end
 end
