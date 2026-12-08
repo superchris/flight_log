@@ -336,6 +336,26 @@ defmodule FlightLogWeb.AirplaneLiveTest do
       refute has_element?(live, "#airplane-form [name='airplane[model_other]']")
     end
 
+    test "choosing other does not flag the empty text field until it is used", %{conn: conn} do
+      {:ok, live, _html} = live(conn, ~p"/airplanes/new")
+
+      select_make(live, "Piper")
+
+      live
+      |> form("#airplane-form", airplane: %{make: "Piper", model: "__other__"})
+      |> render_change()
+
+      refute has_element?(live, "#airplane_model ~ p", "can't be blank")
+      refute has_element?(live, "#airplane_model_other ~ p", "can't be blank")
+
+      live
+      |> form("#airplane-form", airplane: %{model: "__other__", model_other: ""})
+      |> render_submit()
+
+      assert has_element?(live, "#airplane_model_other ~ p", "can't be blank")
+      refute has_element?(live, "#airplane_model ~ p", "can't be blank")
+    end
+
     test "saves a model typed in when the make is listed but the model is not", %{conn: conn} do
       {:ok, live, _html} = live(conn, ~p"/airplanes/new")
 

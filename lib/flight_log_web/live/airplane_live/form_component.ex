@@ -23,8 +23,9 @@ defmodule FlightLogWeb.AirplaneLive.FormComponent do
       >
         <.input field={@form[:tail_number]} type="text" label="Tail number" />
         <.input field={@form[:initial_hobbs_reading]} type="number" label="Initial hobbs reading" step="any" />
+        <%!-- With "Other" chosen, the text field below owns the value and errors. --%>
         <.input
-          field={@form[:make]}
+          field={if @make_other?, do: without_errors(@form[:make]), else: @form[:make]}
           type="select"
           label="Make"
           prompt="Select a make"
@@ -33,16 +34,16 @@ defmodule FlightLogWeb.AirplaneLive.FormComponent do
         />
         <.input
           :if={@make_other?}
+          field={@form[:make]}
           id="airplane_make_other"
           name="airplane[make_other]"
           type="text"
           label="Other make"
-          value={@form[:make].value}
         />
         <.input :if={@make_other?} field={@form[:model]} type="text" label="Model" />
         <.input
           :if={!@make_other?}
-          field={@form[:model]}
+          field={if @model_other?, do: without_errors(@form[:model]), else: @form[:model]}
           type="select"
           label="Model"
           prompt="Select a model"
@@ -51,11 +52,11 @@ defmodule FlightLogWeb.AirplaneLive.FormComponent do
         />
         <.input
           :if={@model_other?}
+          field={@form[:model]}
           id="airplane_model_other"
           name="airplane[model_other]"
           type="text"
           label="Other model"
-          value={@form[:model].value}
         />
         <.input field={@form[:year]} type="number" label="Year" />
         <:actions>
@@ -132,6 +133,7 @@ defmodule FlightLogWeb.AirplaneLive.FormComponent do
 
     assign(socket,
       make_other?: make_other?,
+      models_make: if(make_other?, do: nil, else: make),
       models: models,
       model_other?: not make_other? and present?(model) and model not in models
     )
@@ -139,21 +141,44 @@ defmodule FlightLogWeb.AirplaneLive.FormComponent do
 
   defp resolve_make_and_model(socket, params) do
     make_other? = params["make"] == @other
-    params = if make_other?, do: Map.put(params, "make", params["make_other"] || ""), else: params
-    models = if make_other?, do: [], else: models_for(params["make"])
+    params = if make_other?, do: use_other_value(params, "make"), else: params
+    models = if make_other?, do: [], else: cached_models_for(socket, params["make"])
     model_other? = not make_other? and params["model"] == @other
 
     params =
       cond do
         make_other? -> params
-        model_other? -> Map.put(params, "model", params["model_other"] || "")
+        model_other? -> use_other_value(params, "model")
         params["model"] in models -> params
         true -> Map.put(params, "model", "")
       end
 
-    socket = assign(socket, make_other?: make_other?, models: models, model_other?: model_other?)
+    socket =
+      assign(socket,
+        make_other?: make_other?,
+        models_make: params["make"],
+        models: models,
+        model_other?: model_other?
+      )
+
     {socket, params}
   end
+
+  # Copies the "Other" text field into the real field, carrying over
+  # LiveView's untouched-input marker so errors wait until the user types.
+  defp use_other_value(params, field) do
+    other = field <> "_other"
+    params = Map.put(params, field, params[other] || "")
+
+    if Map.has_key?(params, other) and not Map.has_key?(params, "_unused_" <> other),
+      do: params,
+      else: Map.put(params, "_unused_" <> field, "")
+  end
+
+  defp cached_models_for(%{assigns: %{models_make: make, models: models}}, make), do: models
+  defp cached_models_for(_socket, make), do: models_for(make)
+
+  defp without_errors(field), do: %{field | errors: []}
 
   defp models_for(make) do
     if present?(make), do: Airplanes.list_aircraft_models(make), else: []
